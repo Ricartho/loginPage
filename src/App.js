@@ -37,7 +37,7 @@ function App() {
     }}>
 
         <Box sx={{
-          width: "50%",
+          width: "55%",
           display:"flex",
           flexDirection:"column",
           alignItems:"center",
