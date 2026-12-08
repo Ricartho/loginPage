@@ -41,4 +41,4 @@ jobs:
         run: aws s3 sync build/ s3://mylogin-test-bucket --delete
 
       - name: Invalidate CloudFront
-        run: aws cloudfront create-invalidation --distribution-id E1VW0WZWPI8XTD --paths "/*"
+         run: aws cloudfront create-invalidation --distribution-id E1VW0WZWPI8XTD --paths "/*"
