@@ -4,20 +4,29 @@ import {
   Paper,
   Button,
   TextField,
-  Typography 
+  Typography,
+  InputAdornment ,
+  IconButton
 } from "@mui/material";
+
+import {Visibility, VisibilityOff} from "@mui/icons-material"
 
 function App() {
 
   const [email,setEmail] = useState('');
   const [password,setPassword] = useState('');
+  const [showPassword,setShowPassword] = useState(false);
+
   const handleEmail = (e) =>{setEmail(e.target.value);}
   const handlePassword = (e) =>{setPassword(e.target.value);}
+  const handleShowPassword = () => {setShowPassword(!showPassword)}
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setEmail('');
     setPassword('');
+    setShowPassword(false);
+    
   }
 
 
@@ -31,7 +40,7 @@ function App() {
       display:"flex",
       flexDirection:"column",
       alignItems:"center",
-      justifyContent: "center"
+      justifyContent: "center",
     
      
     }}>
@@ -66,16 +75,31 @@ function App() {
 
               <TextField fullWidth 
                 label="Password:" 
-                type="password"  
+                type={showPassword ? 'text' : 'password'} 
                 size="small" 
                 variant="outlined"
                 value={password}
                 onChange={handlePassword}
+                slotProps={{
+                  input:{
+                    endAdornment: <InputAdornment position="end">
+                                    <IconButton onClick={handleShowPassword}>
+                                      {showPassword ? <Visibility /> : <VisibilityOff />}
+                                    </IconButton>
+                                  </InputAdornment>
+                  },
+                }}
                   />
               <br/><br/>
-              <Button fullWidth variant="contained" color="success" onClick={handleSubmit} >Log In</Button>
+              <Button fullWidth variant="contained" color="success" onClick={handleSubmit} >
+                  Log In
+              </Button>
+               
 
             </Paper>
+            <br/>
+            <Typography> Forgot Password? Click here </Typography><br/>
+            <Typography> No account yet? Click here </Typography>
 
         </Box>
     </Box>
